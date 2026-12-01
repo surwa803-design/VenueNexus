@@ -10,10 +10,10 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // RESPONSIVE CHECK 
     double w = MediaQuery.of(context).size.width;
     bool isMobile = w < 600;
     bool isTablet = w >= 600 && w < 1024;
+    bool isDesktop = w >= 1024;
 
     double sidePadding = isMobile ? 20 : (isTablet ? 30 : 60);
     double sectionPadding = isMobile ? 20 : 40;
@@ -21,1492 +21,1352 @@ class HomePage extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: cream,
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        titleSpacing: 0,
+        toolbarHeight: isMobile ? 70 : 85,
+        backgroundColor: cream,
+        elevation: 0,
+        title: Container(
+          height: isMobile ? 70 : 85,
+          width: double.infinity,
+          color: cream,
+          padding: EdgeInsets.symmetric(horizontal: sidePadding),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                "VenueNexus",
+                style: TextStyle(
+                  color: burgundy,
+                  fontSize: isMobile ? 22 : 30,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const Spacer(),
+              if (!isMobile)
+                TextButton(
+                  onPressed: () {},
+                  child: Text("Home"),
+                ),
+              if (!isMobile)
+                TextButton(
+                  onPressed: () {},
+                  child: Text("About US"),
+                ),
+              if (!isMobile)
+                TextButton(
+                  onPressed: () {},
+                  child: Text("Contact US"),
+                ),
+              if (!isMobile)
+                TextButton(
+                  onPressed: () {},
+                  child: Text("Hall"),
+                ),
+              const Spacer(),
+              TextButton(
+                onPressed: () {
+                  Get.toNamed('/login');
+                },
+                child: const Text(
+                  'Log in',
+                  style: TextStyle(
+                    color: Colors.black87,
+                    fontSize: 15,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 15),
+              ElevatedButton(
+                onPressed: () {
+                  Get.toNamed('/owner-login');
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: burgundy,
+                  foregroundColor: Colors.white,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: isMobile ? 15 : 25,
+                    vertical: 18,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                child: const Text('Hall Owner'),
+              ),
+            ],
+          ),
+        ),
+      ),
       body: SingleChildScrollView(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            //  NAVBAR 
-            Container(
-              height: isMobile ? 70 : 85,
-              width: double.infinity,
-              color: cream,
-              padding: EdgeInsets.symmetric(horizontal: sidePadding),
-              child: Row(
-                children: [
-                  Text(
-                    "VenueNexus",
-                    style: TextStyle(
-                      color: burgundy,
-                      fontSize: isMobile ? 22 : 30,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  const Spacer(),
-                  if (!isMobile)
-                    TextButton(
-                      onPressed: () {},
-                      child: Text("Home"),
-                    ),
-                  if (!isMobile)
-                    TextButton(
-                      onPressed: () {},
-                      child: Text("About US"),
-                    ),
-                  if (!isMobile)
-                    TextButton(
-                      onPressed: () {},
-                      child: Text("Contact US"),
-                    ),
-                  if (!isMobile)
-                    TextButton(
-                      onPressed: () {},
-                      child: Text("Hall"),
-                    ),
-                  const Spacer(),
-                  TextButton(
-                    onPressed: () {
-                      Get.toNamed('/login');
-                    },
-                    child: const Text(
-                      'Log in',
-                      style: TextStyle(
-                        color: Colors.black87,
-                        fontSize: 15,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 15),
-                  ElevatedButton(
-                    onPressed: () {
-                      Get.toNamed('/owner-login');
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: burgundy,
-                      foregroundColor: Colors.white,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: isMobile ? 15 : 25,
-                        vertical: 18,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    child: const Text('Hall Owner'),
-                  ),
-                ],
-              ),
+            HeroSection(
+              isMobile: isMobile,isDesktop: isDesktop,sectionPadding: sectionPadding,heroTitleSize: heroTitleSize,burgundy: burgundy, gold: gold,
             ),
-
-            //  HERO SECTION 
-            if (isMobile)
-              Column(
-                children: [
-                  Container(
-                    color: burgundy,
-                    width: double.infinity,
-                    padding: EdgeInsets.all(sectionPadding),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "PAKISTAN'S WEDDING VENUE COMPANION",
-                          style: TextStyle(
-                            color: gold,
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                        Text(
-                          'Find Your Perfect',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: heroTitleSize,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          'Wedding Venue',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: heroTitleSize,
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                        Text(
-                          'Beautiful beginnings, thoughtfully planned.',
-                          style: TextStyle(
-                            color: gold,
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 15),
-                        Text(
-                          'Discover exceptional halls, explore thoughtful packages,\nand plan your celebration with a little help from AI.',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 15,
-                            height: 1.6,
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                        Text(
-                          'Your celebration. Your language. Your VenueNexus.',
-                          style: TextStyle(
-                            color: gold,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Image.asset('assets/images/2.jpeg',
-                    height: 300,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
-                ],
-              )
-            else
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: 2,
-                    child: Container(
-                      color: burgundy,
-                      height: 550,
-                      padding: const EdgeInsets.all(50),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "PAKISTAN'S WEDDING VENUE COMPANION",
-                            style: TextStyle(
-                              color: gold,
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 50),
-                          Text(
-                            'Find Your Perfect',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: heroTitleSize,
-                            ),
-                          ),
-                          const SizedBox(height: 15),
-                          Text(
-                            'Wedding Venue',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: heroTitleSize,
-                            ),
-                          ),
-                          const SizedBox(height: 40),
-                          Text(
-                            'Beautiful beginnings, thoughtfully planned.',
-                            style: TextStyle(
-                              color: gold,
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 20),
-                          Text(
-                            'Discover exceptional halls, explore thoughtful packages,\nand plan your celebration with a little help from AI.',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 15,
-                              height: 1.6,
-                            ),
-                          ),
-                          const Spacer(),
-                          Text(
-                            'Your celebration. Your language. Your VenueNexus.',
-                            style: TextStyle(
-                              color: gold,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 3,
-                    child: Image.network(
-                      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200',
-                      height: 550,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ],
-              ),
-
-            //  HALLS SECTION
-            Container(
-              color: cream,
-              padding: EdgeInsets.all(sectionPadding),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'HANDPICKED FOR YOUR BIG DAY',
-                    style: TextStyle(
-                      color: burgundy,
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          'Spaces made for celebration',
-                          style: TextStyle(
-                            color: burgundy,
-                            fontSize: isMobile ? 22 : 32,
-                          ),
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: () {},
-                        child: Text(
-                          'Explore Halls ->',
-                          style: TextStyle(
-                            color: burgundy,
-                            fontSize: 14,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-
-                  //  CARDS 
-                  if (isMobile || isTablet)
-                    Column(
-                      children: [
-                        // CARD 2
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              ClipRRect(
-                                borderRadius: const BorderRadius.only(
-                                  topLeft: Radius.circular(12),
-                                  topRight: Radius.circular(12),
-                                ),
-                                child: Image.asset("assets/images/2.jpeg",
-                                  height: 200,
-                                  width: double.infinity,
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(15),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Noor Wedding Lawn',
-                                      style: TextStyle(
-                                        color: burgundy,
-                                        fontSize: 20,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    const Text(
-                                      'Bahria Town, Lahore',
-                                      style: TextStyle(
-                                        color: Colors.grey,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 12),
-                                    const Text(
-                                      'Up to 600 guests',
-                                      style: TextStyle(
-                                        color: Colors.grey,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 15),
-                                    Row(
-                                      children: [
-                                        Text(
-                                          'Rs. 2,200',
-                                          style: TextStyle(
-                                            color: burgundy,
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        const SizedBox(width: 8),
-                                        const Text(
-                                          '/ guest',
-                                          style: TextStyle(
-                                            color: Colors.grey,
-                                            fontSize: 12,
-                                          ),
-                                        ),
-                                        const Spacer(),
-                                        Text(
-                                          'View hall ->',
-                                          style: TextStyle(
-                                            color: burgundy,
-                                            fontSize: 13,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-
-                        // CARD 3
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              ClipRRect(
-                                borderRadius: const BorderRadius.only(
-                                  topLeft: Radius.circular(12),
-                                  topRight: Radius.circular(12),
-                                ),
-                                child: Image.network(
-                                  'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800',
-                                  height: 200,
-                                  width: double.infinity,
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(15),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Royal Palace Banquet',
-                                      style: TextStyle(
-                                        color: burgundy,
-                                        fontSize: 20,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    const Text(
-                                      'F-10, Islamabad',
-                                      style: TextStyle(
-                                        color: Colors.grey,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 12),
-                                    const Text(
-                                      'Up to 1,000 guests',
-                                      style: TextStyle(
-                                        color: Colors.grey,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 15),
-                                    Row(
-                                      children: [
-                                        Text(
-                                          'Rs. 2,600',
-                                          style: TextStyle(
-                                            color: burgundy,
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        const SizedBox(width: 8),
-                                        const Text(
-                                          '/ guest',
-                                          style: TextStyle(
-                                            color: Colors.grey,
-                                            fontSize: 12,
-                                          ),
-                                        ),
-                                        const Spacer(),
-                                        Text(
-                                          'View hall ->',
-                                          style: TextStyle(
-                                            color: burgundy,
-                                            fontSize: 13,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    )
-                  else
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                      
-                        
-
-                        // CARD 2 - DESKTOP
-                        Expanded(
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                ClipRRect(
-                                  borderRadius: const BorderRadius.only(
-                                    topLeft: Radius.circular(12),
-                                    topRight: Radius.circular(12),
-                                  ),
-                                  child: Image.asset("assets/images/1.jpeg",
-                                    height: 200,
-                                    width: double.infinity,
-                                    fit: BoxFit.cover,
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.all(15),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        'Noor Wedding Lawn',
-                                        style: TextStyle(
-                                          color: burgundy,
-                                          fontSize: 20,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 8),
-                                      const Text(
-                                        'Bahria Town, Lahore',
-                                        style: TextStyle(
-                                          color: Colors.grey,
-                                          fontSize: 13,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 12),
-                                      const Text(
-                                        'Up to 600 guests',
-                                        style: TextStyle(
-                                          color: Colors.grey,
-                                          fontSize: 13,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 15),
-                                      Row(
-                                        children: [
-                                          Text(
-                                            'Rs. 2,200',
-                                            style: TextStyle(
-                                              color: burgundy,
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                          const SizedBox(width: 8),
-                                          const Text(
-                                            '/ guest',
-                                            style: TextStyle(
-                                              color: Colors.grey,
-                                              fontSize: 12,
-                                            ),
-                                          ),
-                                          const Spacer(),
-                                          Text(
-                                            'View hall ->',
-                                            style: TextStyle(
-                                              color: burgundy,
-                                              fontSize: 13,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 20),
-
-                        // CARD 3 - DESKTOP
-                        Expanded(
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                ClipRRect(
-                                  borderRadius: const BorderRadius.only(
-                                    topLeft: Radius.circular(12),
-                                    topRight: Radius.circular(12),
-                                  ),
-                                  child: Image.asset("assets/images/2.jpeg",
-                                    height: 200,
-                                    width: double.infinity,
-                                    fit: BoxFit.cover,
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.all(15),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        'Royal Palace Banquet',
-                                        style: TextStyle(
-                                          color: burgundy,
-                                          fontSize: 20,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 8),
-                                      const Text(
-                                        'F-10, Islamabad',
-                                        style: TextStyle(
-                                          color: Colors.grey,
-                                          fontSize: 13,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 12),
-                                      const Text(
-                                        'Up to 1,000 guests',
-                                        style: TextStyle(
-                                          color: Colors.grey,
-                                          fontSize: 13,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 15),
-                                      Row(
-                                        children: [
-                                          Text(
-                                            'Rs. 2,600',
-                                            style: TextStyle(
-                                              color: burgundy,
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                          const SizedBox(width: 8),
-                                          const Text(
-                                            '/ guest',
-                                            style: TextStyle(
-                                              color: Colors.grey,
-                                              fontSize: 12,
-                                            ),
-                                          ),
-                                          const Spacer(),
-                                          Text(
-                                            'View hall ->',
-                                            style: TextStyle(
-                                              color: burgundy,
-                                              fontSize: 13,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                ],
-              ),
+            HallsSection(
+              isMobile: isMobile, isTablet: isTablet,  sectionPadding: sectionPadding,burgundy: burgundy,  cream: cream,
             ),
-
-            //  SEARCH BAR
-            Container(
-              color: cream,
-              padding: EdgeInsets.only(
-                left: sidePadding,
-                right: sidePadding,
-                top: 20,
-                bottom: 20,
-              ),
-              child: Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: isMobile
-                    ? Column(
-                        children: [
-                          Text(
-                            'EVENT DATE',
-                            style: TextStyle(
-                              color: Colors.grey,
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: Colors.grey.shade300,
-                              ),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Row(
-                              children: [
-                                Text('20 November 2026'),
-                                Spacer(),
-                                Text('v'),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 15),
-                          Text(
-                            'NUMBER OF GUESTS',
-                            style: TextStyle(
-                              color: Colors.grey,
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: Colors.grey.shade300,
-                              ),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Row(
-                              children: [
-                                Text('500 guests'),
-                                Spacer(),
-                                Text('v'),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 15),
-                          Text(
-                            'EVENT TYPE',
-                            style: TextStyle(
-                              color: Colors.grey,
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: Colors.grey.shade300,
-                              ),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Row(
-                              children: [
-                                Text('Barat'),
-                                Spacer(),
-                                Text('v'),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 15),
-                          SizedBox(
-                            width: double.infinity,
-                            child: ElevatedButton(
-                              onPressed: () {},
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: burgundy,
-                                foregroundColor: Colors.white,
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 15,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                              ),
-                              child: const Text('Search Halls'),
-                            ),
-                          ),
-                        ],
-                      )
-                    : Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'EVENT DATE',
-                                  style: TextStyle(
-                                    color: Colors.grey,
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(height: 10),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 12,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    border: Border.all(
-                                      color: Colors.grey.shade300,
-                                    ),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Text('20 November 2026'),
-                                      Spacer(),
-                                      Text('v'),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 20),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'NUMBER OF GUESTS',
-                                  style: TextStyle(
-                                    color: Colors.grey,
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(height: 10),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 12,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    border: Border.all(
-                                      color: Colors.grey.shade300,
-                                    ),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Text('500 guests'),
-                                      Spacer(),
-                                      Text('v'),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 20),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'EVENT TYPE',
-                                  style: TextStyle(
-                                    color: Colors.grey,
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(height: 10),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 12,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    border: Border.all(
-                                      color: Colors.grey.shade300,
-                                    ),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Text('Barat'),
-                                      Spacer(),
-                                      Text('v'),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 20),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(''),
-                                const SizedBox(height: 10),
-                                SizedBox(
-                                  width: double.infinity,
-                                  child: ElevatedButton(
-                                    onPressed: () {},
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: burgundy,
-                                      foregroundColor: Colors.white,
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 15,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                    ),
-                                    child: const Text('Search Halls'),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-              ),
+            SearchBarSection(
+              isMobile: isMobile,  isTablet: isTablet,  sidePadding: sidePadding, burgundy: burgundy, cream: cream,
             ),
-
-            //  AI GUIDANCE BANNER 
-            Container(
-              color: cream,
-              padding: EdgeInsets.symmetric(
-                horizontal: sectionPadding,
-                vertical: 20,
-              ),
-              child: Container(
-                padding: EdgeInsets.all(isMobile ? 20 : 40),
-                decoration: BoxDecoration(
-                  color: burgundy,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: isMobile
-                    ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'A little guidance,',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 28,
-                            ),
-                          ),
-                          Text(
-                            'in your own language.',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 28,
-                            ),
-                          ),
-                          const SizedBox(height: 15),
-                          Text(
-                            'Ask about capacity, dates, menus and pricing.\nStored hall information first. Honest estimates when needed.',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                              height: 1.6,
-                            ),
-                          ),
-                          const SizedBox(height: 20),
-                          SizedBox(
-                            width: double.infinity,
-                            child: ElevatedButton(
-                              onPressed: () {},
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                foregroundColor: burgundy,
-                              ),
-                              child: const Text('Ask AI Assistant'),
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          SizedBox(
-                            width: double.infinity,
-                            child: ElevatedButton(
-                              onPressed: () {},
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                foregroundColor: burgundy,
-                              ),
-                              child: const Text('Estimate my event'),
-                            ),
-                          ),
-                        ],
-                      )
-                    : Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            flex: 2,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'A little guidance,',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 32,
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  'in your own language.',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 32,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 30),
-                          Expanded(
-                            flex: 3,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Ask about capacity, dates, menus and pricing.\nStored hall information first. Honest estimates when needed.',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 14,
-                                    height: 1.6,
-                                  ),
-                                ),
-                                const SizedBox(height: 30),
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: ElevatedButton(
-                                        onPressed: () {},
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor: Colors.white,
-                                          foregroundColor: burgundy,
-                                          padding: const EdgeInsets.symmetric(
-                                            vertical: 16,
-                                          ),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(8),
-                                          ),
-                                        ),
-                                        child: const Text('Ask AI Assistant'),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 20),
-                                    Expanded(
-                                      child: ElevatedButton(
-                                        onPressed: () {},
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor: Colors.white,
-                                          foregroundColor: burgundy,
-                                          padding: const EdgeInsets.symmetric(
-                                            vertical: 16,
-                                          ),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(8),
-                                          ),
-                                        ),
-                                        child: const Text('Estimate my event'),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-              ),
+            AiBannerSection(
+              isMobile: isMobile,  isTablet: isTablet,   sectionPadding: sectionPadding,  burgundy: burgundy,  cream: cream,
             ),
-
-            //  HOW BOOKING WORKS 
-            Container(
-              color: cream,
-              padding: EdgeInsets.all(sectionPadding),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'HOW BOOKING WORKS',
-                    style: TextStyle(
-                      color: burgundy,
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 30),
-                  if (isMobile)
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '01  Find your hall',
-                          style: TextStyle(
-                            color: burgundy,
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Text(
-                          'Explore photos, packages and dates.',
-                          style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: 13,
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                        Text(
-                          '02  Make it yours',
-                          style: TextStyle(
-                            color: burgundy,
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Text(
-                          'Choose your menu and arrangements.',
-                          style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: 13,
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                        Text(
-                          '03  Request & confirm',
-                          style: TextStyle(
-                            color: burgundy,
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Text(
-                          'The hall team reviews your booking.',
-                          style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ],
-                    )
-                  else
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '01',
-                                style: TextStyle(
-                                  color: gold,
-                                  fontSize: 22,
-                                ),
-                              ),
-                              const SizedBox(width: 15),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Find your hall',
-                                      style: TextStyle(
-                                        color: burgundy,
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 10),
-                                    Text(
-                                      'Explore photos, packages and dates.',
-                                      style: TextStyle(
-                                        color: Colors.grey,
-                                        fontSize: 13,
-                                        height: 1.5,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 20),
-                        Expanded(
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '02',
-                                style: TextStyle(
-                                  color: gold,
-                                  fontSize: 22,
-                                ),
-                              ),
-                              const SizedBox(width: 15),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Make it yours',
-                                      style: TextStyle(
-                                        color: burgundy,
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 10),
-                                    Text(
-                                      'Choose your menu and arrangements.',
-                                      style: TextStyle(
-                                        color: Colors.grey,
-                                        fontSize: 13,
-                                        height: 1.5,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 20),
-                        Expanded(
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '03',
-                                style: TextStyle(
-                                  color: gold,
-                                  fontSize: 22,
-                                ),
-                              ),
-                              const SizedBox(width: 15),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Request & confirm',
-                                      style: TextStyle(
-                                        color: burgundy,
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 10),
-                                    Text(
-                                      'The hall team reviews your booking.',
-                                      style: TextStyle(
-                                        color: Colors.grey,
-                                        fontSize: 13,
-                                        height: 1.5,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                ],
-              ),
+            HowBookingWorksSection(
+              isMobile: isMobile,  isTablet: isTablet,  sectionPadding: sectionPadding,  burgundy: burgundy,  cream: cream,   gold: gold,
             ),
-
-            //  TESTIMONIAL 
-            Container(
-              color: cream,
-              padding: EdgeInsets.only(
-                left: sectionPadding,
-                right: sectionPadding,
-                bottom: 40,
-              ),
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(30),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '"Everything we needed to plan our Barat, in one place."',
-                      style: TextStyle(
-                        color: burgundy,
-                        fontSize: isMobile ? 18 : 24,
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Text(
-                      'Ayesha & Hamza · Lahore  /  The Grand Marquee',
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontSize: 13,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            TestimonialSection(
+              isMobile: isMobile,  sectionPadding: sectionPadding,  burgundy: burgundy,   cream: cream,
             ),
-
-            //  FOOTER
-            Container(
-              color: burgundy,
-              width: double.infinity,
-              padding: EdgeInsets.symmetric(
-                horizontal: sidePadding,
-                vertical: 20,
-              ),
-              child: isMobile
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "VenueNexus",
-                          style: TextStyle(
-                            color: cream,
-                            fontSize: 20,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          'Beautiful beginnings. Effortless planning.\nMade for marriage halls in Pakistan.',
-                          style: TextStyle(
-                            color: cream,
-                            fontSize: 14,
-                            height: 1.6,
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                        Text(
-                          'Explore',
-                          style: TextStyle(
-                            color: gold,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Text(
-                          'Marriage halls',
-                          style: TextStyle(
-                            color: cream,
-                            fontSize: 14,
-                          ),
-                        ),
-                        const SizedBox(height: 15),
-                        Text(
-                          'Get in touch',
-                          style: TextStyle(
-                            color: gold,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Text(
-                          'hello@venuenexus.pk',
-                          style: TextStyle(
-                            color: cream,
-                            fontSize: 14,
-                          ),
-                        ),
-                        Text(
-                          '+92 300 00000000',
-                          style: TextStyle(
-                            color: cream,
-                            fontSize: 14,
-                          ),
-                        ),
-                        const SizedBox(height: 15),
-                        Text(
-                          '© 2026 VenueNexus. All rights reserved.',
-                          style: TextStyle(
-                            color: cream,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    )
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              flex: 2,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "VenueNexus",
-                                    style: TextStyle(
-                                      color: cream,
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w100,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 15),
-                                  Text(
-                                    'Beautiful beginnings. Effortless planning.\nMade for marriage halls in Pakistan.',
-                                    style: TextStyle(
-                                      color: cream,
-                                      fontSize: 14,
-                                      height: 1.6,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Explore',
-                                    style: TextStyle(
-                                      color: gold,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 15,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 18),
-                                  Text(
-                                    'Marriage halls',
-                                    style: TextStyle(
-                                      color: cream,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    'Packages & menus',
-                                    style: TextStyle(
-                                      color: cream,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    'Booking process',
-                                    style: TextStyle(
-                                      color: cream,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Get in touch',
-                                    style: TextStyle(
-                                      color: gold,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 15,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 18),
-                                  Text(
-                                    'hello@venuenexus.pk',
-                                    style: TextStyle(
-                                      color: cream,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    '+92 300 00000000',
-                                    style: TextStyle(
-                                      color: cream,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    'kamoke, Pakistan',
-                                    style: TextStyle(
-                                      color: cream,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 25),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              '© 2026 VenueNexus. All rights reserved.',
-                              style: TextStyle(
-                                color: cream,
-                                fontSize: 12,
-                              ),
-                            ),
-                            Text(
-                              'English  /urdu',
-                              style: TextStyle(
-                                color: cream,
-                                fontSize: 13,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+            FooterSection(
+              isMobile: isMobile,  sidePadding: sidePadding,  burgundy: burgundy,cream: cream,  gold: gold,
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+//   HERO SECTION 
+class HeroSection extends StatelessWidget {
+  final bool isMobile;
+  final bool isDesktop;
+  final double sectionPadding;
+  final double heroTitleSize;
+  final Color burgundy;
+  final Color gold;
+
+  const HeroSection({
+    super.key,
+    required this.isMobile,
+    required this.isDesktop,
+    required this.sectionPadding,
+    required this.heroTitleSize,
+    required this.burgundy,
+    required this.gold,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isDesktop) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            color: burgundy,
+            width: double.infinity,
+            padding: EdgeInsets.all(sectionPadding),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "PAKISTAN'S WEDDING VENUE COMPANION",
+                  style: TextStyle(
+                    color: gold,
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  'Find Your Perfect',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: heroTitleSize,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Wedding Venue',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: heroTitleSize,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  'Beautiful beginnings, thoughtfully planned.',
+                  style: TextStyle(
+                    color: gold,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 15),
+                Text(
+                  'Discover exceptional halls, explore thoughtful packages,\nand plan your celebration with a little help from AI.',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 15,
+                    height: 1.6,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  'Your celebration. Your language. Your VenueNexus.',
+                  style: TextStyle(
+                    color: gold,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Image.asset(
+            'assets/images/3.jpeg',
+            height: isMobile ? 300 : 400,
+            width: double.infinity,
+            fit: BoxFit.cover,
+            alignment: Alignment.center,
+          ),
+        ],
+      );
+    }
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          flex: 2,
+          child: Container(
+            color: burgundy,
+            height: 550,
+            padding: const EdgeInsets.all(50),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "PAKISTAN'S WEDDING VENUE COMPANION",
+                  style: TextStyle(
+                    color: gold,
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 50),
+                Text(
+                  'Find Your Perfect',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: heroTitleSize,
+                  ),
+                ),
+                const SizedBox(height: 15),
+                Text(
+                  'Wedding Venue',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: heroTitleSize,
+                  ),
+                ),
+                const SizedBox(height: 40),
+                Text(
+                  'Beautiful beginnings, thoughtfully planned.',
+                  style: TextStyle(
+                    color: gold,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  'Discover exceptional halls, explore thoughtful packages,\nand plan your celebration with a little help from AI.',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 15,
+                    height: 1.6,
+                  ),
+                ),
+                const Spacer(),
+                Text(
+                  'Your celebration. Your language. Your VenueNexus.',
+                  style: TextStyle(
+                    color: gold,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Expanded(
+          flex: 3,
+          child:Image.asset("assets/images/3.jpeg",
+            height: 550,
+            width: double.infinity,
+            fit: BoxFit.fill,
+            alignment: Alignment.center,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+//   HALLS SECTION 
+class HallsSection extends StatelessWidget {
+  final bool isMobile;
+  final bool isTablet;
+  final double sectionPadding;
+  final Color burgundy;
+  final Color cream;
+
+  const HallsSection({
+    super.key,
+    required this.isMobile,
+    required this.isTablet,
+    required this.sectionPadding,
+    required this.burgundy,
+    required this.cream,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: cream,
+      padding: EdgeInsets.all(sectionPadding),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'HANDPICKED FOR YOUR BIG DAY',
+            style: TextStyle(
+              color: burgundy,
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
+                  'Spaces made for celebration',
+                  style: TextStyle(
+                    color: burgundy,
+                    fontSize: isMobile ? 22 : 32,
+                  ),
+                ),
+              ),
+              TextButton(
+                onPressed: () {},
+                child: Text(
+                  'Explore Halls ->',
+                  style: TextStyle(
+                    color: burgundy,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          if (isMobile || isTablet)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                HallCard(
+                  burgundy: burgundy,
+                  image: "assets/images/1.jpeg",
+                  isAsset: true,
+                  title: 'Noor Wedding Lawn',
+                  location: 'Bahria Town, Lahore',
+                  guests: 'Up to 600 guests',
+                  price: 'Rs. 2,200',
+                ),
+                const SizedBox(height: 20),
+                HallCard(
+                  burgundy: burgundy,
+                  image: "assets/images/3.jpeg",
+                  isAsset: true,
+                  title: 'Royal Palace Banquet',
+                  location: 'F-10, Islamabad',
+                  guests: 'Up to 1,000 guests',
+                  price: 'Rs. 2,600',
+                ),
+              ],
+            )
+          else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: HallCard(
+                    burgundy: burgundy,
+                    image: "assets/images/1.jpeg",
+                    isAsset: true,
+                    title: 'Noor Wedding Lawn',
+                    location: 'Bahria Town, Lahore',
+                    guests: 'Up to 600 guests',
+                    price: 'Rs. 2,200',
+                  ),
+                ),
+                const SizedBox(width: 20),
+                Expanded(
+                  child: HallCard(
+                    burgundy: burgundy,
+                    image: "assets/images/3.jpeg",
+                    isAsset: true,
+                    title: 'Royal Palace Banquet',
+                    location: 'F-10, Islamabad',
+                    guests: 'Up to 1,000 guests',
+                    price: 'Rs. 2,600',
+                  ),
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class HallCard extends StatelessWidget {
+  final String image;
+  final bool isAsset;
+  final String title;
+  final String location;
+  final String guests;
+  final String price;
+  final Color burgundy;
+
+  const HallCard({
+    super.key,
+    required this.image,
+    required this.isAsset,
+    required this.title,
+    required this.location,
+    required this.guests,
+    required this.price,
+    required this.burgundy,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(12),
+              topRight: Radius.circular(12),
+            ),
+            child: isAsset
+                ? Image.asset(
+                    image,
+                    height: 200,
+                    width: double.infinity,
+                    fit: BoxFit.fill,
+                    alignment: Alignment.center,
+                  )
+                : Image.network(
+                    image,
+                    height: 200,
+                    width: double.infinity,
+                    fit: BoxFit.fill,
+                    alignment: Alignment.center,
+                  ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(15),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    color: burgundy,
+                    fontSize: 20,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  location,
+                  style: const TextStyle(
+                    color: Colors.grey,
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  guests,
+                  style: const TextStyle(
+                    color: Colors.grey,
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          price,
+                          style: TextStyle(
+                            color: burgundy,
+                            fontSize: 12,
+                            //fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        const Text(
+                          '/ guest',
+                          style: TextStyle(
+                            color: Colors.grey,
+                            fontSize: 11,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Text(
+                      'View hall ->',
+                      style: TextStyle(
+                        color: burgundy,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+//  SEARCH BAR SECTION 
+class SearchBarSection extends StatelessWidget {
+  final bool isMobile;
+  final bool isTablet;
+  final double sidePadding;
+  final Color burgundy;
+  final Color cream;
+
+  const SearchBarSection({
+    super.key,
+    required this.isMobile,
+    required this.isTablet,
+    required this.sidePadding,
+    required this.burgundy,
+    required this.cream,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: cream,
+      padding: EdgeInsets.only(
+        left: sidePadding,
+        right: sidePadding,
+        top: 20,
+        bottom: 20,
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: (isMobile || isTablet)
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SearchField(
+                    label: 'EVENT DATE',
+                    value: '20 November 2026',
+                  ),
+                  const SizedBox(height: 15),
+                  SearchField(
+                    label: 'NUMBER OF GUESTS',
+                    value: '500 guests',
+                  ),
+                  const SizedBox(height: 15),
+                  SearchField(
+                    label: 'EVENT TYPE',
+                    value: 'Barat',
+                  ),
+                  const SizedBox(height: 15),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: burgundy,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 15,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      child: const Text('Search Halls'),
+                    ),
+                  ),
+                ],
+              )
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: SearchField(
+                      label: 'EVENT DATE',
+                      value: '20 November 2026',
+                    ),
+                  ),
+                  const SizedBox(width: 20),
+                  Expanded(
+                    child: SearchField(
+                      label: 'NUMBER OF GUESTS',
+                      value: '500 guests',
+                    ),
+                  ),
+                  const SizedBox(width: 20),
+                  Expanded(
+                    child: SearchField(
+                      label: 'EVENT TYPE',
+                      value: 'Barat',
+                    ),
+                  ),
+                  const SizedBox(width: 20),
+                  Expanded(
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: () {},
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: burgundy,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 15,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                        child: const Text('Search Halls'),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+class SearchField extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const SearchField({
+    super.key,
+    required this.label,
+    required this.value,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            color: Colors.grey,
+            fontSize: 11,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 12,
+          ),
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: Colors.grey.shade300,
+            ),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(value),
+              Text('v'),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+//   AI BANNER SECTION 
+class AiBannerSection extends StatelessWidget {
+  final bool isMobile;
+  final bool isTablet;
+  final double sectionPadding;
+  final Color burgundy;
+  final Color cream;
+
+  const AiBannerSection({
+    super.key,
+    required this.isMobile,
+    required this.isTablet,
+    required this.sectionPadding,
+    required this.burgundy,
+    required this.cream,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: cream,
+      padding: EdgeInsets.symmetric(
+        horizontal: sectionPadding,
+        vertical: 20,
+      ),
+      child: Container(
+        padding: EdgeInsets.all((isMobile || isTablet) ? 20 : 40),
+        decoration: BoxDecoration(
+          color: burgundy,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: (isMobile || isTablet)
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'A little guidance,',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 28,
+                    ),
+                  ),
+                  Text(
+                    'in your own language.',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 28,
+                    ),
+                  ),
+                  const SizedBox(height: 15),
+                  Text(
+                    'Ask about capacity, dates, menus and pricing.\nStored hall information first. Honest estimates when needed.',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      height: 1.6,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: burgundy,
+                      ),
+                      child: const Text('Ask AI Assistant'),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: burgundy,
+                      ),
+                      child: const Text('Estimate my event'),
+                    ),
+                  ),
+                ],
+              )
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(
+                    flex: 2,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'A little guidance,',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 32,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'in your own language.',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 32,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 30),
+                  Expanded(
+                    flex: 3,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Ask about capacity, dates, menus and pricing.\nStored hall information first. Honest estimates when needed.',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
+                            height: 1.6,
+                          ),
+                        ),
+                        const SizedBox(height: 30),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: ElevatedButton(
+                                onPressed: () {},
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.white,
+                                  foregroundColor: burgundy,
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 16,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
+                                child: const Text('Ask AI Assistant'),
+                              ),
+                            ),
+                            const SizedBox(width: 20),
+                            Expanded(
+                              child: ElevatedButton(
+                                onPressed: () {},
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.white,
+                                  foregroundColor: burgundy,
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 16,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
+                                child: const Text('Estimate my event'),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+//  HOW BOOKING WORKS SECTION 
+class HowBookingWorksSection extends StatelessWidget {
+  final bool isMobile;
+  final bool isTablet;
+  final double sectionPadding;
+  final Color burgundy;
+  final Color cream;
+  final Color gold;
+
+  const HowBookingWorksSection({
+    super.key,
+    required this.isMobile,
+    required this.isTablet,
+    required this.sectionPadding,
+    required this.burgundy,
+    required this.cream,
+    required this.gold,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: cream,
+      padding: EdgeInsets.all(sectionPadding),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'HOW BOOKING WORKS',
+            style: TextStyle(
+              color: burgundy,
+              fontSize: 11,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 30),
+          if (isMobile || isTablet)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '01  Find your hall',
+                  style: TextStyle(
+                    color: burgundy,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  'Explore photos, packages and dates.',
+                  style: TextStyle(
+                    color: Colors.grey,
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  '02  Make it yours',
+                  style: TextStyle(
+                    color: burgundy,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  'Choose your menu and arrangements.',
+                  style: TextStyle(
+                    color: Colors.grey,
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  '03  Request & confirm',
+                  style: TextStyle(
+                    color: burgundy,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  'The hall team reviews your booking.',
+                  style: TextStyle(
+                    color: Colors.grey,
+                    fontSize: 13,
+                  ),
+                ),
+              ],
+            )
+          else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '01',
+                        style: TextStyle(
+                          color: gold,
+                          fontSize: 22,
+                        ),
+                      ),
+                      const SizedBox(width: 15),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Find your hall',
+                              style: TextStyle(
+                                color: burgundy,
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            Text(
+                              'Explore photos, packages and dates.',
+                              style: TextStyle(
+                                color: Colors.grey,
+                                fontSize: 13,
+                                height: 1.5,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 20),
+                Expanded(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '02',
+                        style: TextStyle(
+                          color: gold,
+                          fontSize: 22,
+                        ),
+                      ),
+                      const SizedBox(width: 15),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Make it yours',
+                              style: TextStyle(
+                                color: burgundy,
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            Text(
+                              'Choose your menu and arrangements.',
+                              style: TextStyle(
+                                color: Colors.grey,
+                                fontSize: 13,
+                                height: 1.5,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 20),
+                Expanded(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '03',
+                        style: TextStyle(
+                          color: gold,
+                          fontSize: 22,
+                        ),
+                      ),
+                      const SizedBox(width: 15),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Request & confirm',
+                              style: TextStyle(
+                                color: burgundy,
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            Text(
+                              'The hall team reviews your booking.',
+                              style: TextStyle(
+                                color: Colors.grey,
+                                fontSize: 13,
+                                height: 1.5,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+//  TESTIMONIAL SECTION 
+class TestimonialSection extends StatelessWidget {
+  final bool isMobile;
+  final double sectionPadding;
+  final Color burgundy;
+  final Color cream;
+
+  const TestimonialSection({
+    super.key,
+    required this.isMobile,
+    required this.sectionPadding,
+    required this.burgundy,
+    required this.cream,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: cream,
+      padding: EdgeInsets.only(
+        left: sectionPadding,
+        right: sectionPadding,
+        bottom: 40,
+      ),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(30),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '"Everything we needed to plan our Barat, in one place."',
+              style: TextStyle(
+                color: burgundy,
+                fontSize: isMobile ? 18 : 24,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              'Ayesha & Hamza · Lahore  /  The Grand Marquee',
+              style: TextStyle(
+                color: Colors.grey,
+                fontSize: 13,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// FOOTER SECTION
+class FooterSection extends StatelessWidget {
+  final bool isMobile;
+  final double sidePadding;
+  final Color burgundy;
+  final Color cream;
+  final Color gold;
+
+  const FooterSection({
+    super.key,
+    required this.isMobile,
+    required this.sidePadding,
+    required this.burgundy,
+    required this.cream,
+    required this.gold,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: burgundy,
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(
+        horizontal: sidePadding,
+        vertical: 20,
+      ),
+      child: isMobile
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "VenueNexus",
+                  style: TextStyle(
+                    color: cream,
+                    fontSize: 20,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Beautiful beginnings. Effortless planning.\nMade for marriage halls in Pakistan.',
+                  style: TextStyle(
+                    color: cream,
+                    fontSize: 14,
+                    height: 1.6,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  'Explore',
+                  style: TextStyle(
+                    color: gold,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  'Marriage halls',
+                  style: TextStyle(
+                    color: cream,
+                    fontSize: 14,
+                  ),
+                ),
+                const SizedBox(height: 15),
+                Text(
+                  'Get in touch',
+                  style: TextStyle(
+                    color: gold,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  'hello@venuenexus.pk',
+                  style: TextStyle(
+                    color: cream,
+                    fontSize: 14,
+                  ),
+                ),
+                Text(
+                  '+92 300 00000000',
+                  style: TextStyle(
+                    color: cream,
+                    fontSize: 14,
+                  ),
+                ),
+                const SizedBox(height: 15),
+                Text(
+                  '© 2026 VenueNexus. All rights reserved.',
+                  style: TextStyle(
+                    color: cream,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "VenueNexus",
+                            style: TextStyle(
+                              color: cream,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w100,
+                            ),
+                          ),
+                          const SizedBox(height: 15),
+                          Text(
+                            'Beautiful beginnings. Effortless planning.\nMade for marriage halls in Pakistan.',
+                            style: TextStyle(
+                              color: cream,
+                              fontSize: 14,
+                              height: 1.6,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Explore',
+                            style: TextStyle(
+                              color: gold,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                            ),
+                          ),
+                          const SizedBox(height: 18),
+                          Text(
+                            'Marriage halls',
+                            style: TextStyle(
+                              color: cream,
+                              fontSize: 14,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            'Packages & menus',
+                            style: TextStyle(
+                              color: cream,
+                              fontSize: 14,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            'Booking process',
+                            style: TextStyle(
+                              color: cream,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Get in touch',
+                            style: TextStyle(
+                              color: gold,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                            ),
+                          ),
+                          const SizedBox(height: 18),
+                          Text(
+                            'hello@venuenexus.pk',
+                            style: TextStyle(
+                              color: cream,
+                              fontSize: 14,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            '+92 300 00000000',
+                            style: TextStyle(
+                              color: cream,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
     );
   }
 }
