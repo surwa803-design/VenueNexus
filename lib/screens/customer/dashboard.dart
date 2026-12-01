@@ -30,8 +30,8 @@ class CustomerDashboard extends StatelessWidget {
                 fontFamily: 'Georgia',
               ),
             ),
-            actions: isWide
-                ? [
+            actions: isWide ?
+                 [
                     TextButton(onPressed: () {}, child: const Text('Home')),
                     TextButton(onPressed: () {}, child: const Text('Explore Halls')),
                     TextButton(onPressed: () {}, child: const Text('Packages')),
@@ -55,8 +55,8 @@ class CustomerDashboard extends StatelessWidget {
                   ]
                 : null,
           ),
-          drawer: isWide
-              ? null
+          drawer: isWide ? null
+              
               : Drawer(
                   backgroundColor: Colors.white,
                   child: Column(
