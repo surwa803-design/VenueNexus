@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:venue_nexses/screens/admin/admin_dashboard.dart';
 import 'package:venue_nexses/screens/authentication/login.dart';
 import 'package:venue_nexses/screens/authentication/register.dart';
-import 'package:venue_nexses/screens/routes/auth_middleware.dart';
+import 'package:venue_nexses/routes/auth_middleware.dart';
 import 'package:venue_nexses/screens/website/HomePage.dart';
 
 class AppRoutes {
@@ -29,9 +29,7 @@ class AppRoutes {
         name: admin_dashboard, 
         page:()=> AdminDashboard(),
       ),
-      GetPage
-      (name: customer_dashboard, 
-      page:()=>CustomerDashboard()),
+       
       
    ];
 }

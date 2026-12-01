@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:venue_nexses/core/utilies/theme.dart';
 import 'package:venue_nexses/screens/authentication/login.dart';
-import 'package:venue_nexses/screens/routes/app_routes.dart';
+import 'package:venue_nexses/routes/app_routes.dart';
 
 void main(){
   runApp(MyApp());
@@ -13,7 +14,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      
+      theme: AppTheme.lightTheme,
      initialRoute:AppRoutes.Home ,
       getPages: AppRoutes.Pages,
      
