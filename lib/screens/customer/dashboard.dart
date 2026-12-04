@@ -1,10 +1,5 @@
 import 'package:flutter/material.dart';
-
-const Color maroon = Color(0xFF651C32);
-const Color gold = Color(0xFFD4AF70);
-const Color cream = Color(0xFFFAF7F2);
-const Color dark = Color(0xFF292929);
-const Color border = Color(0xFFEAE2D9);
+import '../../core/utilies/theme.dart';
 
 class CustomerDashboard extends StatelessWidget {
   const CustomerDashboard({super.key});
@@ -16,38 +11,56 @@ class CustomerDashboard extends StatelessWidget {
         bool isWide = size.maxWidth > 1000;
 
         return Scaffold(
-          backgroundColor: cream,
+          backgroundColor: AppColors.background,
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: AppColors.white,
             toolbarHeight: 76,
-            iconTheme: const IconThemeData(color: maroon),
+            iconTheme: const IconThemeData(color: AppColors.primary),
             title: const Text(
               'VenueNexus',
               style: TextStyle(
-                color: maroon,
+                color: AppColors.primary,
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
                 fontFamily: 'Georgia',
               ),
             ),
-            actions: isWide ?
-                 [
-                    TextButton(onPressed: () {}, child: const Text('Home')),
-                    TextButton(onPressed: () {}, child: const Text('Explore Halls')),
-                    TextButton(onPressed: () {}, child: const Text('Packages')),
-                    TextButton(onPressed: () {}, child: const Text('About Us')),
-                    TextButton(onPressed: () {}, child: const Text('Contact Us')),
+            actions: isWide
+                ? [
                     TextButton(
                       onPressed: () {},
-                      child: const Text('Ayesha', style: TextStyle(color: maroon)),
+                      child: const Text('Home'),
+                    ),
+                    TextButton(
+                      onPressed: () {},
+                      child: const Text('Explore Halls'),
+                    ),
+                    TextButton(
+                      onPressed: () {},
+                      child: const Text('Packages'),
+                    ),
+                    TextButton(
+                      onPressed: () {},
+                      child: const Text('About Us'),
+                    ),
+                    TextButton(
+                      onPressed: () {},
+                      child: const Text('Contact Us'),
+                    ),
+                    TextButton(
+                      onPressed: () {},
+                      child: const Text(
+                        'Ayesha',
+                        style: TextStyle(color: AppColors.primary),
+                      ),
                     ),
                     Padding(
                       padding: const EdgeInsets.only(right: 20),
                       child: ElevatedButton(
                         onPressed: () {},
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: maroon,
-                          foregroundColor: Colors.white,
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: AppColors.white,
                         ),
                         child: const Text('Logout'),
                       ),
@@ -55,10 +68,10 @@ class CustomerDashboard extends StatelessWidget {
                   ]
                 : null,
           ),
-          drawer: isWide ? null
-              
+          drawer: isWide
+              ? null
               : Drawer(
-                  backgroundColor: Colors.white,
+                  backgroundColor: AppColors.white,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -70,7 +83,7 @@ class CustomerDashboard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
-                            color: maroon,
+                            color: AppColors.primary,
                           ),
                         ),
                       ),
@@ -80,23 +93,38 @@ class CustomerDashboard extends StatelessWidget {
                           'Ayesha',
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
-                            color: gold,
+                            color: AppColors.champagne,
                           ),
                         ),
                       ),
-                      const Divider(color: border),
-                      TextButton(onPressed: () {}, child: const Text('Home')),
-                      TextButton(onPressed: () {}, child: const Text('Explore Halls')),
-                      TextButton(onPressed: () {}, child: const Text('Packages')),
-                      TextButton(onPressed: () {}, child: const Text('About Us')),
-                      TextButton(onPressed: () {}, child: const Text('Contact Us')),
+                      const Divider(color: AppColors.lightGrey),
+                      TextButton(
+                        onPressed: () {},
+                        child: const Text('Home'),
+                      ),
+                      TextButton(
+                        onPressed: () {},
+                        child: const Text('Explore Halls'),
+                      ),
+                      TextButton(
+                        onPressed: () {},
+                        child: const Text('Packages'),
+                      ),
+                      TextButton(
+                        onPressed: () {},
+                        child: const Text('About Us'),
+                      ),
+                      TextButton(
+                        onPressed: () {},
+                        child: const Text('Contact Us'),
+                      ),
                       Padding(
                         padding: const EdgeInsets.all(20),
                         child: ElevatedButton(
                           onPressed: () {},
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: maroon,
-                            foregroundColor: Colors.white,
+                            backgroundColor: AppColors.primary,
+                            foregroundColor: AppColors.white,
                           ),
                           child: const Text('Logout'),
                         ),
@@ -123,7 +151,7 @@ class CustomerDashboard extends StatelessWidget {
                               'MY VENUE NEXUS',
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: maroon,
+                                color: AppColors.primary,
                               ),
                             ),
                             SizedBox(height: 25),
@@ -132,48 +160,48 @@ class CustomerDashboard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 40,
                                 fontFamily: 'Georgia',
-                                color: maroon,
+                                color: AppColors.primary,
                               ),
                             ),
                             SizedBox(height: 12),
                             Text(
                               'Your celebrations, bookings and updates in one place.',
-                              style: TextStyle(color: dark),
+                              style: TextStyle(color: AppColors.charcoal),
                             ),
                           ],
                         ),
                       ),
                       const SizedBox(width: 30),
-                      Expanded(child: profileCard()),
+                      const Expanded(child: ProfileCard()),
                     ],
                   )
                 else
-                  Column(
+                  const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'MY VENUE NEXUS',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: maroon,
+                          color: AppColors.primary,
                         ),
                       ),
-                      const SizedBox(height: 20),
-                      const Text(
+                      SizedBox(height: 20),
+                      Text(
                         'Welcome back, Ayesha.',
                         style: TextStyle(
                           fontSize: 28,
                           fontFamily: 'Georgia',
-                          color: maroon,
+                          color: AppColors.primary,
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      const Text(
+                      SizedBox(height: 12),
+                      Text(
                         'Your celebrations, bookings and updates in one place.',
-                        style: TextStyle(color: dark),
+                        style: TextStyle(color: AppColors.charcoal),
                       ),
-                      const SizedBox(height: 25),
-                      profileCard(),
+                      SizedBox(height: 25),
+                      ProfileCard(),
                     ],
                   ),
                 const SizedBox(height: 40),
@@ -185,28 +213,39 @@ class CustomerDashboard extends StatelessWidget {
                         flex: 7,
                         child: Column(
                           children: [
-                            statsSection(isWide),
+                            StatsSection(isWide: isWide),
                             const SizedBox(height: 30),
-                            celebrationCard(isWide),
+                            CelebrationCard(isWide: isWide),
                           ],
                         ),
                       ),
                       const SizedBox(width: 28),
-                      Expanded(flex: 3, child: notificationCard()),
+                      const Expanded(
+                        flex: 3,
+                        child: Column(
+                          children: [
+                            NotificationCard(),
+                            SizedBox(height: 20),
+                            EventDetailsButton(),
+                          ],
+                        ),
+                      ),
                     ],
                   )
                 else
                   Column(
                     children: [
-                      statsSection(isWide),
+                      StatsSection(isWide: isWide),
                       const SizedBox(height: 25),
-                      celebrationCard(isWide),
+                      CelebrationCard(isWide: isWide),
                       const SizedBox(height: 25),
-                      notificationCard(),
+                      const NotificationCard(),
+                      const SizedBox(height: 20),
+                      const EventDetailsButton(),
                     ],
                   ),
                 const SizedBox(height: 30),
-                bookingHistory(isWide),
+                BookingHistory(isWide: isWide),
               ],
             ),
           ),
@@ -214,15 +253,20 @@ class CustomerDashboard extends StatelessWidget {
       },
     );
   }
+}
 
-  Widget profileCard() {
+class ProfileCard extends StatelessWidget {
+  const ProfileCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: border),
+        border: Border.all(color: AppColors.lightGrey),
       ),
       child: const Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -232,92 +276,133 @@ class CustomerDashboard extends StatelessWidget {
             style: TextStyle(
               fontSize: 19,
               fontWeight: FontWeight.bold,
-              color: maroon,
+              color: AppColors.primary,
             ),
           ),
           SizedBox(height: 8),
-          Text('+92 300 765 4321', style: TextStyle(color: dark)),
+          Text(
+            '+92 300 765 4321',
+            style: TextStyle(color: AppColors.charcoal),
+          ),
           SizedBox(height: 8),
-          Text('ayesha.khan@example.com', style: TextStyle(color: dark)),
+          Text(
+            'ayesha.khan@example.com',
+            style: TextStyle(color: AppColors.charcoal),
+          ),
         ],
       ),
     );
   }
+}
 
-  Widget statsSection(bool isWide) {
-    return isWide ?
-         Row(
+class StatsSection extends StatelessWidget {
+  final bool isWide;
+
+  const StatsSection({super.key, required this.isWide});
+
+  @override
+  Widget build(BuildContext context) {
+    return isWide
+        ? Row(
             children: [
-              Expanded(child: statCard('My bookings', '2')),
+              const Expanded(
+                child: StatCard(title: 'My bookings', number: '2'),
+              ),
               const SizedBox(width: 22),
-              Expanded(child: statCard('Upcoming events', '1')),
+              const Expanded(
+                child: StatCard(title: 'Upcoming events', number: '1'),
+              ),
               const SizedBox(width: 22),
-              Expanded(child: statCard('Pending requests', '1')),
+              const Expanded(
+                child: StatCard(title: 'Pending requests', number: '1'),
+              ),
             ],
-          ):
-         Column(
+          )
+        : const Column(
             children: [
-              statCard('My bookings', '2'),
-              const SizedBox(height: 15),
-              statCard('Upcoming events', '1'),
-              const SizedBox(height: 15),
-              statCard('Pending requests', '1'),
+              StatCard(title: 'My bookings', number: '2'),
+              SizedBox(height: 15),
+              StatCard(title: 'Upcoming events', number: '1'),
+              SizedBox(height: 15),
+              StatCard(title: 'Pending requests', number: '1'),
             ],
           );
   }
+}
 
-  Widget statCard(String title, String number) {
+class StatCard extends StatelessWidget {
+  final String title;
+  final String number;
+
+  const StatCard({
+    super.key,
+    required this.title,
+    required this.number,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: border),
+        border: Border.all(color: AppColors.lightGrey),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: const TextStyle(color: dark)),
+          Text(
+            title,
+            style: const TextStyle(color: AppColors.charcoal),
+          ),
           const SizedBox(height: 18),
           Text(
             number,
             style: const TextStyle(
               fontSize: 30,
               fontWeight: FontWeight.bold,
-              color: maroon,
+              color: AppColors.primary,
             ),
           ),
         ],
       ),
     );
   }
+}
 
-  Widget celebrationCard(bool isWide) {
+class CelebrationCard extends StatelessWidget {
+  final bool isWide;
+
+  const CelebrationCard({super.key, required this.isWide});
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: border),
+        border: Border.all(color: AppColors.lightGrey),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (isWide)
-            Row(
+            const Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'Your next celebration',
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
-                    color: maroon,
+                    color: AppColors.primary,
                   ),
                 ),
-                statusCard(),
+                StatusCard(),
               ],
             )
           else
@@ -326,77 +411,87 @@ class CustomerDashboard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: maroon,
+                color: AppColors.primary,
               ),
             ),
           if (!isWide) ...[
             const SizedBox(height: 15),
-            statusCard(),
+            const StatusCard(),
           ],
           const SizedBox(height: 28),
           const Text(
             'Barat · The Grand Marquee',
             style: TextStyle(
               fontSize: 22,
-              color: maroon,
+              color: AppColors.primary,
               fontFamily: 'Georgia',
             ),
           ),
           const SizedBox(height: 15),
           const Text(
-            '28 November 2026 · 7–10 PM · 500 guests',
-            style: TextStyle(color: dark),
+            '28 November 2026 · 7-10 PM · 500 guests',
+            style: TextStyle(color: AppColors.charcoal),
           ),
           const SizedBox(height: 18),
           const Text(
             'VN128 · Standard package · Estimated Rs. 1,300,000',
-            style: TextStyle(color: dark),
+            style: TextStyle(color: AppColors.charcoal),
           ),
           const SizedBox(height: 28),
           if (isWide)
-            Row(
+            const Row(
               children: [
-                bookingButton(),
-                const SizedBox(width: 30),
-                const Expanded(
+                BookingButton(),
+                SizedBox(width: 30),
+                Expanded(
                   child: Text(
                     'Advance payment: not yet recorded',
-                    style: TextStyle(color: dark),
+                    style: TextStyle(color: AppColors.charcoal),
                   ),
                 ),
               ],
             )
           else
-            SizedBox(
+            const SizedBox(
               width: double.infinity,
-              child: bookingButton(),
+              child: BookingButton(),
             ),
         ],
       ),
     );
   }
+}
 
-  Widget statusCard() {
+class StatusCard extends StatelessWidget {
+  const StatusCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
       decoration: BoxDecoration(
-        color: cream,
+        color: AppColors.background,
         borderRadius: BorderRadius.circular(25),
-        border: Border.all(color: border),
+        border: Border.all(color: AppColors.lightGrey),
       ),
       child: const Text(
         'Pending review',
-        style: TextStyle(color: gold),
+        style: TextStyle(color: AppColors.champagne),
       ),
     );
   }
+}
 
-  Widget bookingButton() {
+class BookingButton extends StatelessWidget {
+  const BookingButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: () {},
       style: ElevatedButton.styleFrom(
-        backgroundColor: maroon,
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.primary,
+        foregroundColor: AppColors.white,
         padding: const EdgeInsets.symmetric(horizontal: 35, vertical: 16),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
@@ -405,15 +500,20 @@ class CustomerDashboard extends StatelessWidget {
       child: const Text('View booking'),
     );
   }
+}
 
-  Widget notificationCard() {
+class NotificationCard extends StatelessWidget {
+  const NotificationCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: border),
+        border: Border.all(color: AppColors.lightGrey),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -424,7 +524,7 @@ class CustomerDashboard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
-                color: maroon,
+                color: AppColors.primary,
               ),
             ),
           ),
@@ -433,25 +533,25 @@ class CustomerDashboard extends StatelessWidget {
             'Your booking is under review',
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: dark,
+              color: AppColors.charcoal,
             ),
           ),
           const SizedBox(height: 18),
           const Text(
             'The hall team will contact you to confirm your date and payment arrangements.',
-            style: TextStyle(color: dark, height: 1.5),
+            style: TextStyle(color: AppColors.charcoal, height: 1.5),
           ),
           const SizedBox(height: 25),
           const Text(
             'Today · 10:42 AM',
-            style: TextStyle(fontSize: 12, color: dark),
+            style: TextStyle(fontSize: 12, color: AppColors.charcoal),
           ),
           const SizedBox(height: 50),
           const Text(
             'A little help, any time.',
             style: TextStyle(
               fontSize: 22,
-              color: maroon,
+              color: AppColors.primary,
               fontFamily: 'Georgia',
             ),
           ),
@@ -461,8 +561,8 @@ class CustomerDashboard extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () {},
               style: ElevatedButton.styleFrom(
-                backgroundColor: maroon,
-                foregroundColor: Colors.white,
+                backgroundColor: AppColors.primary,
+                foregroundColor: AppColors.white,
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
@@ -475,15 +575,22 @@ class CustomerDashboard extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget bookingHistory(bool isWide) {
+class BookingHistory extends StatelessWidget {
+  final bool isWide;
+
+  const BookingHistory({super.key, required this.isWide});
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: border),
+        border: Border.all(color: AppColors.lightGrey),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -493,7 +600,7 @@ class CustomerDashboard extends StatelessWidget {
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
-              color: maroon,
+              color: AppColors.primary,
             ),
           ),
           const SizedBox(height: 30),
@@ -514,12 +621,15 @@ class CustomerDashboard extends StatelessWidget {
                     ],
                   ),
                   SizedBox(height: 20),
-                  Divider(color: border),
+                  Divider(color: AppColors.lightGrey),
                   SizedBox(height: 20),
                   Row(
                     children: [
                       Expanded(
-                        child: Text('VN128', style: TextStyle(color: maroon)),
+                        child: Text(
+                          'VN128',
+                          style: TextStyle(color: AppColors.primary),
+                        ),
                       ),
                       Expanded(child: Text('Barat')),
                       Expanded(child: Text('28 Nov 2026')),
@@ -529,12 +639,15 @@ class CustomerDashboard extends StatelessWidget {
                     ],
                   ),
                   SizedBox(height: 25),
-                  Divider(color: border),
+                  Divider(color: AppColors.lightGrey),
                   SizedBox(height: 20),
                   Row(
                     children: [
                       Expanded(
-                        child: Text('VN074', style: TextStyle(color: maroon)),
+                        child: Text(
+                          'VN074',
+                          style: TextStyle(color: AppColors.primary),
+                        ),
                       ),
                       Expanded(child: Text('Nikah')),
                       Expanded(child: Text('12 Aug 2026')),
@@ -544,6 +657,227 @@ class CustomerDashboard extends StatelessWidget {
                     ],
                   ),
                 ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class EventDetailsButton extends StatelessWidget {
+  const EventDetailsButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.lightGrey),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Your Event Details',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: AppColors.primary,
+            ),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'View your upcoming celebration information.',
+            style: TextStyle(color: AppColors.charcoal),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (context) {
+                    return Dialog(
+                      backgroundColor: AppColors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 500),
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.all(24),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  const Text(
+                                    'Booking Details',
+                                    style: TextStyle(
+                                      fontSize: 22,
+                                      fontWeight: FontWeight.bold,
+                                      color: AppColors.primary,
+                                    ),
+                                  ),
+                                  IconButton(
+                                    onPressed: () => Navigator.pop(context),
+                                    icon: const Icon(Icons.close),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 12),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  const Text(
+                                    'Barat',
+                                    style: TextStyle(
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.bold,
+                                      color: AppColors.primary,
+                                      fontFamily: 'Georgia',
+                                    ),
+                                  ),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 7,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.background,
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                    child: const Text(
+                                      'Pending review',
+                                      style: TextStyle(
+                                        color: AppColors.warning,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 6),
+                              const Text(
+                                'The Grand Marquee',
+                                style: TextStyle(color: AppColors.grey),
+                              ),
+                              const Divider(height: 30),
+                              const EventDetailRow(
+                                label: 'Event Date',
+                                value: '28 November 2026',
+                              ),
+                              const EventDetailRow(
+                                label: 'Time',
+                                value: '7:00 PM - 10:00 PM',
+                              ),
+                              const EventDetailRow(
+                                label: 'Guests',
+                                value: '500',
+                              ),
+                              const EventDetailRow(
+                                label: 'Package',
+                                value: 'Standard',
+                              ),
+                              const EventDetailRow(
+                                label: 'Booking ID',
+                                value: 'VN128',
+                              ),
+                              const Divider(height: 30),
+                              const Text(
+                                'Payment Information',
+                                style: TextStyle(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                              const SizedBox(height: 15),
+                              const EventDetailRow(
+                                label: 'Estimated Amount',
+                                value: 'Rs. 1,300,000',
+                              ),
+                              const EventDetailRow(
+                                label: 'Advance Payment',
+                                value: 'Not recorded',
+                              ),
+                              const EventDetailRow(
+                                label: 'Remaining Amount',
+                                value: 'Rs. 1,300,000',
+                              ),
+                              const SizedBox(height: 16),
+                              const Text(
+                                'Your booking is currently under review. The hall team will contact you for confirmation.',
+                                style: TextStyle(
+                                  color: AppColors.charcoal,
+                                  height: 1.5,
+                                ),
+                              ),
+                              const SizedBox(height: 20),
+                              SizedBox(
+                                width: double.infinity,
+                                child: ElevatedButton(
+                                  onPressed: () => Navigator.pop(context),
+                                  child: const Text('Close'),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                );
+              },
+              child: const Text('View Event Details'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class EventDetailRow extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const EventDetailRow({
+    super.key,
+    required this.label,
+    required this.value,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 7),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              style: const TextStyle(color: AppColors.grey),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: const TextStyle(
+                color: AppColors.charcoal,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),
