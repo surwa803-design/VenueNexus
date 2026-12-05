@@ -1,15 +1,11 @@
 
 import 'package:flutter/material.dart';
+import 'package:venue_nexses/core/utilies/theme.dart';
+import 'package:venue_nexses/screens/admin/hall_information.dart';
 
 // ================= COLORS =================
 
-const Color burgundy = Color(0xFF651C32);
-const Color darkBurgundy = Color(0xFF58182C);
-const Color champagne = Color(0xFFD4AF70);
-const Color backgroundColor = Color(0xFFFAF7F2);
-const Color cardColor = Colors.white;
-const Color textColor = Color(0xFF292929);
-const Color greyColor = Color(0xFF8B8585);
+
 
 class AdminDashboard extends StatefulWidget {
   const AdminDashboard({super.key});
@@ -48,12 +44,12 @@ class _AdminDashboardState extends State<AdminDashboard> {
         bool isDesktop = constraints.maxWidth >= 900;
 
         return Scaffold(
-          backgroundColor: backgroundColor,
+          backgroundColor: AppColors.background,
 
           drawer: isDesktop
               ? null
               : Drawer(
-                  backgroundColor: burgundy,
+                  backgroundColor: AppColors.darkBurgundy,
                   child: SafeArea(
                     child: _buildSidebar(),
                   ),
@@ -79,6 +75,9 @@ class _AdminDashboardState extends State<AdminDashboard> {
                     Expanded(
                       child: selectedIndex == 0
                           ? _buildDashboardContent(isDesktop)
+                          : selectedIndex == 1
+                          ? HallInformationScreen()
+
                           : _buildOtherPage(),
                     ),
 
@@ -98,7 +97,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
   Widget _buildSidebar() {
 
     return Container(
-      color: burgundy,
+      color: AppColors.darkBurgundy,
 
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,7 +123,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
               style: TextStyle(
                 fontSize: 8,
                 letterSpacing: 1,
-                color: champagne,
+                color: AppColors.champagne,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -138,7 +137,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
               'THE GRAND MARQUEE',
               style: TextStyle(
                 fontSize: 9,
-                color: champagne,
+                color: AppColors.champagne,
                 letterSpacing: 0.5,
               ),
             ),
@@ -175,7 +174,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                       border: selected
                           ? const Border(
                               left: BorderSide(
-                                color: champagne,
+                                color: AppColors.champagne,
                                 width: 3,
                               ),
                             )
@@ -193,7 +192,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                           menuItems[index]['icon'],
                           size: 16,
                           color: selected
-                              ? champagne
+                              ? AppColors.champagne
                               : const Color(0xFFE7D8D8),
                         ),
 
@@ -205,7 +204,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                             style: TextStyle(
                               fontSize: 10,
                               color: selected
-                                  ? champagne
+                                  ? AppColors.champagne
                                   : Colors.white,
                               fontWeight: selected
                                   ? FontWeight.w600
@@ -262,7 +261,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                 Text(
                   'Open voice assistant →',
                   style: TextStyle(
-                    color: champagne,
+                    color: AppColors.champagne,
                     fontSize: 9,
                   ),
                 ),
@@ -279,7 +278,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
             child: Text(
               'Desktop app · v1.0',
               style: TextStyle(
-                color: Color(0xFFD8BEC5),
+                color: AppColors.lightChampagne,
                 fontSize: 9,
               ),
             ),
@@ -306,7 +305,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
           if (!isDesktop)
             Builder(
               builder: (context) => IconButton(
-                icon: const Icon(Icons.menu, color: burgundy),
+                icon: const Icon(Icons.menu, color: AppColors.darkBurgundy),
                 onPressed: () {
                   Scaffold.of(context).openDrawer();
                 },
@@ -324,7 +323,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: textColor,
+                    color: AppColors.charcoal,
                   ),
                 ),
 
@@ -334,7 +333,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   'Lahore · Owner workspace',
                   style: TextStyle(
                     fontSize: 9,
-                    color: greyColor,
+                    color: AppColors.grey,
                   ),
                 ),
 
@@ -371,7 +370,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   'Last sync 10:42 AM',
                   style: TextStyle(
                     fontSize: 8,
-                    color: greyColor,
+                    color: AppColors.grey,
                   ),
                 ),
 
@@ -399,7 +398,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
               'English⌄',
               style: TextStyle(
                 fontSize: 9,
-                color: greyColor,
+                color: AppColors.grey,
               ),
             ),
 
@@ -409,7 +408,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
               'Faisal Ahmed',
               style: TextStyle(
                 fontSize: 10,
-                color: textColor,
+                color: AppColors.charcoal,
               ),
             ),
 
@@ -460,7 +459,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                           'OVERVIEW',
                           style: TextStyle(
                             fontSize: 8,
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0.7,
                           ),
@@ -473,7 +472,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                           style: TextStyle(
                             fontSize: 25,
                             fontWeight: FontWeight.bold,
-                            color: textColor,
+                            color: AppColors.charcoal,
                           ),
                         ),
 
@@ -483,7 +482,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                           'Tuesday, 17 November 2026 · A clear view of your hall today.',
                           style: TextStyle(
                             fontSize: 9,
-                            color: greyColor,
+                            color: AppColors.charcoal,
                           ),
                         ),
 
@@ -503,7 +502,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                         style: TextStyle(fontSize: 10),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: burgundy,
+                        backgroundColor: AppColors.darkBurgundy,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 20,
@@ -529,7 +528,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                     icon: const Icon(Icons.add, size: 15),
                     label: const Text('Add New Booking'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: burgundy,
+                      backgroundColor: AppColors.darkBurgundy,
                       foregroundColor: Colors.white,
                     ),
                   ),
@@ -596,43 +595,6 @@ class _AdminDashboardState extends State<AdminDashboard> {
 
               const SizedBox(height: 16),
 
-              // CHARTS
-
-              if (constraints.maxWidth >= 700)
-
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-
-                    Expanded(
-                      flex: 6,
-                      child: _buildMonthlyChart(),
-                    ),
-
-                    const SizedBox(width: 16),
-
-                    Expanded(
-                      flex: 4,
-                      child: _buildRevenueChart(),
-                    ),
-
-                  ],
-                )
-
-              else
-
-                Column(
-                  children: [
-                    _buildMonthlyChart(),
-                    const SizedBox(height: 16),
-                    _buildRevenueChart(),
-                  ],
-                ),
-
-              const SizedBox(height: 18),
-
-              // UPCOMING EVENTS
-
               _buildUpcomingEvents(),
 
               const SizedBox(height: 18),
@@ -679,160 +641,8 @@ class _AdminDashboardState extends State<AdminDashboard> {
     );
   }
 
-  // ================= MONTHLY BOOKINGS CHART =================
 
-  Widget _buildMonthlyChart() {
-
-    final values = [37.0, 50, 45, 65, 72, 62, 80, 92];
-    final months = [
-      'Apr', 'May', 'Jun', 'Jul',
-      'Aug', 'Sep', 'Oct', 'Nov'
-    ];
-
-    return _whiteCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-
-          const Text(
-            'Monthly bookings',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-
-          const SizedBox(height: 8),
-
-          const Text(
-            '2026 · Confirmed and pending bookings',
-            style: TextStyle(
-              fontSize: 9,
-              color: greyColor,
-            ),
-          ),
-
-          const SizedBox(height: 20),
-
-          SizedBox(
-            height: 120,
-
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: List.generate(8, (index) {
-
-                return Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-
-                      Expanded(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-
-                            Container(
-                              width: 18,
-                              decoration: BoxDecoration(
-                                color: burgundy,
-                                borderRadius: BorderRadius.circular(3),
-                              ),
-                            ),
-
-                            const SizedBox(width: 3),
-
-                            Container(
-                              width: 8,
-                              height: values[index] * 0.12,
-                              decoration: BoxDecoration(
-                                color: champagne,
-                                borderRadius: BorderRadius.circular(3),
-                              ),
-                            ),
-
-                          ],
-                        ),
-                      ),
-
-                      const SizedBox(height: 8),
-
-                      Text(
-                        months[index],
-                        style: const TextStyle(
-                          fontSize: 8,
-                          color: greyColor,
-                        ),
-                      ),
-
-                    ],
-                  ),
-                );
-              }),
-            ),
-          ),
-
-        ],
-      ),
-    );
-  }
-
-  // ================= REVENUE CHART =================
-
-  Widget _buildRevenueChart() {
-
-    return _whiteCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-
-          const Text(
-            'Revenue overview',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-
-          const SizedBox(height: 8),
-
-          const Text(
-            'Rs. 8.45M received · November',
-            style: TextStyle(
-              fontSize: 9,
-              color: greyColor,
-            ),
-          ),
-
-          const SizedBox(height: 15),
-
-          SizedBox(
-            height: 125,
-            width: double.infinity,
-            child: CustomPaint(
-              painter: RevenueChartPainter(),
-            ),
-          ),
-
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('Apr', style: TextStyle(fontSize: 8, color: greyColor)),
-              Text('May', style: TextStyle(fontSize: 8, color: greyColor)),
-              Text('Jun', style: TextStyle(fontSize: 8, color: greyColor)),
-              Text('Jul', style: TextStyle(fontSize: 8, color: greyColor)),
-              Text('Aug', style: TextStyle(fontSize: 8, color: greyColor)),
-              Text('Sep', style: TextStyle(fontSize: 8, color: greyColor)),
-              Text('Oct', style: TextStyle(fontSize: 8, color: greyColor)),
-              Text('Nov', style: TextStyle(fontSize: 8, color: greyColor)),
-            ],
-          ),
-
-        ],
-      ),
-    );
-  }
-
+  
   // ================= UPCOMING EVENTS =================
 
   Widget _buildUpcomingEvents() {
@@ -863,7 +673,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                 child: const Text(
                   'View Calendar →',
                   style: TextStyle(
-                    color: burgundy,
+                    color: AppColors.darkBurgundy,
                     fontSize: 9,
                   ),
                 ),
@@ -884,14 +694,14 @@ class _AdminDashboardState extends State<AdminDashboard> {
               dataRowMaxHeight: 45,
 
               headingTextStyle: const TextStyle(
-                color: greyColor,
+                color: AppColors.grey,
                 fontSize: 9,
                 fontWeight: FontWeight.normal,
               ),
 
               dataTextStyle: const TextStyle(
                 fontSize: 9,
-                color: textColor,
+                color: AppColors.charcoal,
               ),
 
               columns: const [
@@ -965,7 +775,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
             'VN102 · Due today · High priority',
             style: TextStyle(
               fontSize: 8,
-              color: burgundy,
+              color: AppColors.darkBurgundy,
             ),
           ),
 
@@ -982,7 +792,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
             'VN099 · Due 18 November',
             style: TextStyle(
               fontSize: 8,
-              color: greyColor,
+              color: AppColors.grey,
             ),
           ),
 
@@ -1022,7 +832,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
-                color: burgundy,
+                color: AppColors.darkBurgundy,
               ),
             ),
           ),
@@ -1033,7 +843,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
             'Ayesha Khan · VN102',
             style: TextStyle(
               fontSize: 9,
-              color: greyColor,
+              color: AppColors.grey,
             ),
           ),
 
@@ -1043,7 +853,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
             'Advance Rs. 250,000 recorded',
             style: TextStyle(
               fontSize: 9,
-              color: greyColor,
+              color: AppColors.grey,
             ),
           ),
 
@@ -1079,7 +889,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
             'New request · VN128',
             style: TextStyle(
               fontSize: 10,
-              color: burgundy,
+              color: AppColors.darkBurgundy,
             ),
           ),
 
@@ -1089,7 +899,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
             'Ayesha Khan · 28 Nov · 500 guests',
             style: TextStyle(
               fontSize: 8,
-              color: greyColor,
+              color: AppColors.darkBurgundy,
             ),
           ),
 
@@ -1099,7 +909,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
             'Reminder sent · Catering team',
             style: TextStyle(
               fontSize: 10,
-              color: textColor,
+              color: AppColors.charcoal,
             ),
           ),
 
@@ -1121,7 +931,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
         menuItems[selectedIndex]['title'],
         style: const TextStyle(
           fontSize: 25,
-          color: burgundy,
+          color: AppColors.darkBurgundy,
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -1137,7 +947,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
       padding: const EdgeInsets.all(16),
 
       decoration: BoxDecoration(
-        color: cardColor,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(11),
       ),
 
@@ -1152,7 +962,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
       child: Text(
         text,
         style: const TextStyle(
-          color: burgundy,
+          color: AppColors.background,
           fontSize: 9,
           fontWeight: FontWeight.bold,
         ),
@@ -1199,7 +1009,7 @@ class StatCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
               fontSize: 9,
-              color: greyColor,
+              color: AppColors.grey,
             ),
           ),
 
@@ -1210,7 +1020,7 @@ class StatCard extends StatelessWidget {
               value,
               style: const TextStyle(
                 fontSize: 21,
-                color: burgundy,
+                color: AppColors.darkBurgundy,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -1222,7 +1032,7 @@ class StatCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
               fontSize: 8,
-              color: greyColor,
+              color: AppColors.grey,
             ),
           ),
 
@@ -1232,61 +1042,4 @@ class StatCard extends StatelessWidget {
   }
 }
 
-// ================= REVENUE CHART PAINTER =================
 
-class RevenueChartPainter extends CustomPainter {
-
-  @override
-  void paint(Canvas canvas, Size size) {
-
-    final points = [
-      const Offset(0.0, 0.80),
-      const Offset(0.14, 0.68),
-      const Offset(0.28, 0.74),
-      const Offset(0.43, 0.42),
-      const Offset(0.57, 0.49),
-      const Offset(0.71, 0.19),
-      const Offset(0.85, 0.30),
-      const Offset(1.0, 0.02),
-    ];
-
-    final path = Path();
-
-    for (int i = 0; i < points.length; i++) {
-
-      double x = points[i].dx * size.width;
-      double y = points[i].dy * size.height;
-
-      if (i == 0) {
-        path.moveTo(x, y);
-      } else {
-        path.lineTo(x, y);
-      }
-    }
-
-    final fillPath = Path.from(path)
-      ..lineTo(size.width, size.height)
-      ..lineTo(0, size.height)
-      ..close();
-
-    final fillPaint = Paint()
-      ..color = const Color(0xFFFAF7F2)
-      ..style = PaintingStyle.fill;
-
-    canvas.drawPath(fillPath, fillPaint);
-
-    final linePaint = Paint()
-      ..color = burgundy
-      ..strokeWidth = 2.2
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-
-    canvas.drawPath(path, linePaint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) {
-    return false;
-  }
-}
